@@ -2,6 +2,137 @@
 icon: lucide/rocket
 ---
 
+## False positives in indented code sample
+
+    >>> def brawl_w_optional_swap(p_result_a: PResult[int], p_result_b: PResult[int]):
+    ...     roll_a, roll_b = p_result_a.roll, p_result_b.roll
+    ...     if roll_a[0] < roll_b[-1]:
+    ...         roll_a, roll_b = roll_a[1:] + roll_b[-1:], roll_a[:1] + roll_b[:-1]
+    ...         # Sort greatest-to-least after the swap
+    ...         roll_a = tuple(sorted(roll_a, reverse=True))
+    ...         roll_b = tuple(sorted(roll_b, reverse=True))
+    ...     else:
+    ...         # Reverse to be greatest-to-least
+    ...         roll_a = roll_a[::-1]
+    ...         roll_b = roll_b[::-1]
+    ...     a_successes = sum(1 for v in roll_a if v >= roll_b[0])
+    ...     b_successes = sum(1 for v in roll_b if v >= roll_a[0])
+    ...     return a_successes - b_successes or (roll_a > roll_b) - (roll_a < roll_b)
+
+## Including of markdown [from here](markdown/#text-formatting)
+
+--8<-- "docs/markdown.md:snippet"
+
+## To reproduce
+
+```sh
+% git clone https://github.com/posita/zensical-unresolved-link-ref-false-positives.git
+% cd zensical-unresolved-link-ref-false-positives
+% uv sync
+% uv run zensical build
+Build started
+Warning: unresolved link reference
+   ╭─[ index.md:7:55 ]
+   │
+ 7 │     >>> def brawl_w_optional_swap(p_result_a: PResult[int], p_result_b: PResult[int]):
+   │                                                       ─┬─
+   │                                                        ╰─── unresolved link reference
+───╯
+Warning: unresolved link reference
+   ╭─[ index.md:7:81 ]
+   │
+ 7 │     >>> def brawl_w_optional_swap(p_result_a: PResult[int], p_result_b: PResult[int]):
+   │                                                                                 ─┬─
+   │                                                                                  ╰─── unresolved link reference
+───╯
+Warning: unresolved link reference
+   ╭─[ index.md:9:23 ]
+   │
+ 9 │     ...     if roll_a[0] < roll_b[-1]:
+   │                       ┬
+   │                       ╰── unresolved link reference
+───╯
+Warning: unresolved link reference
+   ╭─[ index.md:9:35 ]
+   │
+ 9 │     ...     if roll_a[0] < roll_b[-1]:
+   │                                   ─┬
+   │                                    ╰── unresolved link reference
+───╯
+Warning: unresolved link reference
+    ╭─[ index.md:10:41 ]
+    │
+ 10 │     ...         roll_a, roll_b = roll_a[1:] + roll_b[-1:], roll_a[:1] + roll_b[:-1]
+    │                                         ─┬
+    │                                          ╰── unresolved link reference
+────╯
+Warning: unresolved link reference
+    ╭─[ index.md:10:54 ]
+    │
+ 10 │     ...         roll_a, roll_b = roll_a[1:] + roll_b[-1:], roll_a[:1] + roll_b[:-1]
+    │                                                      ─┬─
+    │                                                       ╰─── unresolved link reference
+────╯
+Warning: unresolved link reference
+    ╭─[ index.md:10:67 ]
+    │
+ 10 │     ...         roll_a, roll_b = roll_a[1:] + roll_b[-1:], roll_a[:1] + roll_b[:-1]
+    │                                                                   ─┬
+    │                                                                    ╰── unresolved link reference
+────╯
+Warning: unresolved link reference
+    ╭─[ index.md:10:80 ]
+    │
+ 10 │     ...         roll_a, roll_b = roll_a[1:] + roll_b[-1:], roll_a[:1] + roll_b[:-1]
+    │                                                                                ─┬─
+    │                                                                                 ╰─── unresolved link reference
+────╯
+Warning: unresolved link reference
+    ╭─[ index.md:16:33 ]
+    │
+ 16 │     ...         roll_a = roll_a[::-1]
+    │                                 ──┬─
+    │                                   ╰─── unresolved link reference
+────╯
+Warning: unresolved link reference
+    ╭─[ index.md:17:33 ]
+    │
+ 17 │     ...         roll_b = roll_b[::-1]
+    │                                 ──┬─
+    │                                   ╰─── unresolved link reference
+────╯
+Warning: unresolved link reference
+    ╭─[ index.md:18:64 ]
+    │
+ 18 │     ...     a_successes = sum(1 for v in roll_a if v >= roll_b[0])
+    │                                                                ┬
+    │                                                                ╰── unresolved link reference
+────╯
+Warning: unresolved link reference
+    ╭─[ index.md:19:64 ]
+    │
+ 19 │     ...     b_successes = sum(1 for v in roll_b if v >= roll_a[0])
+    │                                                                ┬
+    │                                                                ╰── unresolved link reference
+────╯
+Warning: unresolved link reference
+    ╭─[ markdown.md:24:15 ]
+    │
+ 24 │     # --8<-- [start:snippet]
+    │               ──────┬──────
+    │                     ╰──────── unresolved link reference
+────╯
+Warning: unresolved link reference
+    ╭─[ markdown.md:32:15 ]
+    │
+ 32 │     # --8<-- [end:snippet]
+    │               ─────┬─────
+    │                    ╰─────── unresolved link reference
+────╯
+14 issues found
+Build finished in 0.15s
+```
+
 # Get started
 
 For full documentation visit [zensical.org](https://zensical.org/docs/).

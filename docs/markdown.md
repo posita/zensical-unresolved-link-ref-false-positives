@@ -17,6 +17,20 @@ icon: simple/markdown
 
 ## Text formatting
 
+### Indented snippet
+
+This indented block has start/end snippet tags in the source:
+
+    # --8<-- [start:snippet]
+    ```markdown
+    **bold text**
+    *italic text*
+    ***bold and italic***
+    ~~strikethrough~~
+    `inline code`
+    ```
+    # --8<-- [end:snippet]
+
 ```
 **bold text**
 *italic text*
@@ -104,7 +118,7 @@ Use backslash to escape: \* \_ \# \`
 ## Line breaks
 
 ```
-End a line with two spaces  
+End a line with two spaces
 to create a line break.
 
 Or use a blank line for a new paragraph.

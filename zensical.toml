@@ -347,3 +347,10 @@ combine_header_slug = true
 [project.markdown_extensions.pymdownx.tasklist]
 custom_checkbox = true
 [project.markdown_extensions.pymdownx.tilde]
+
+[project.markdown_extensions.pymdownx.snippets]
+# Remove preceding whitespace common among all lines in a particular
+# snippet (e.g., if lines are taken from the middle of function)
+dedent_subsections = true
+# Fail if a snippet cannot be found
+check_paths = true
